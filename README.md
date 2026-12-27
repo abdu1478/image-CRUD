@@ -1,107 +1,57 @@
-# 📸 Image CRUD App
+# Image Upload App
 
-A full-stack web application that allows users to **Create, Read, Update, and Delete (CRUD)** image entries using:
+Upload images to MongoDB and fetch them back by ID or name. Built with **React, Tailwind CSS, Axios, Node.js, Express, Multer and MongoDB**.
 
-- **JavaScript (Vanilla + Axios)** for frontend
-- **Node.js + Express.js** for backend
-- **MongoDB** as the database
-- **Tailwind CSS** for styling
+## What it does
 
----
+- Upload a JPEG, PNG or GIF up to 5 MB, stored in MongoDB
+- Refuses a second image with the same file name
+- Fetch and show an image by ID or by name
+- Delete all images at once, after a confirmation
 
-## 🚀 Features
+It does not update or delete single images.
 
-- View image gallery
-- Edit image details
-- Delete image
-- Responsive UI with Tailwind CSS
-- Axios for smooth frontend-backend API communication
-
----
-
-## 💠 Tech Stack
-
-- **Frontend:** React, Tailwind CSS, Axios
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB (via mongo db compass)
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```
-image-crud-app/
-│
-├── dsplay image/
-│
-├── data fetcher/
+dataFetcher/            React app for uploading
+dataFetcher/Back-End/   Express API
+displayData/            React app for fetching and deleting
 ```
 
----
+## Getting started
 
-## 📦 Setup Instructions
-
-### 1. Clone the Repo
+You need Node.js and MongoDB running locally. The API connects to `mongodb://127.0.0.1:27017/mern_images` and listens on port 5000.
 
 ```bash
-[git clone https://github.com/your-username/image-crud-app.git
-cd image-CRUD](https://github.com/abdu1478/image-CRUD.git)
-```
-
-### 2. Install Backend Dependencies
-
-```bash
-cd backend
+git clone https://github.com/abdu1478/image-CRUD.git
+cd image-CRUD/dataFetcher/Back-End
 npm install
-```
-
-### 3. Set up MongoDB
-
-- Create a `.env` file in the `backend` folder:
-
-```
-MONGO_URI=your_mongodb_connection_string
-PORT=5000
-```
-
-### 4. Run Backend Server
-
-```bash
 npm start
 ```
 
-### 5. Open `frontend/index.html` in Browser
+Then start each React app in its own terminal, from the project root:
 
-No frontend build needed — just open the file in a browser or serve it using VS Code Live Server.
+```bash
+cd dataFetcher && npm install && npm run dev
+cd displayData && npm install && npm run dev
+```
 
----
+## API
 
-## 🖼️ Sample API Endpoints
+| Method | Route               | Description                        |
+|--------|---------------------|------------------------------------|
+| POST   | `/upload`           | Upload an image (form field `image`) |
+| GET    | `/image/:id`        | Fetch an image by ID               |
+| GET    | `/image/name/:name` | Fetch an image by name             |
+| DELETE | `/uploads`          | Delete all images                  |
 
-| Method | Route              | Description         |
-|--------|--------------------|---------------------|
-| GET    | `/api/images`      |Get images using name|
-| POST   | `/api/images`      | Upload new image    |
-| PUT    | `/api/images/:id`  | Update image        |
-| DELETE | `/api/images/:id`  | Delete image        |
+The API has no authentication, so run it locally only.
 
----
+## License
 
-## ✅ To-Do For Future
+MIT
 
-- Add authentication
-- Drag-and-drop upload support
-- Pagination and search
+## Author
 
----
-
-## 📄 License
-
-MIT License
-
----
-
-## ✨ Author
-
-**Abdurahman Seid** – [@abdu1478](https://github.com/abdu1478)
-
+**Abdurahman Seid**: [@abdu1478](https://github.com/abdu1478)
